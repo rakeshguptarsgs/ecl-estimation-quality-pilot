@@ -77,6 +77,16 @@ for name, y, X, k in [("Model 0", "NCL", ["ALLOW"], "ALLOW"), ("P1", "ABSGAP", [
         print("  VIF", [round(float(variance_inflation_factor(ex.values, i)), 2) for i in range(1, ex.shape[1])])
     show(f"{name} without influential", ols(p[~hi], y, X), k)
 
+print("\nRegistered: return on assets, and 2025 provision as outcome")
+x = raw.copy()
+x["ROA"] = x.net_income_2024 / x.total_assets_2024
+x["PCL"] = x.provision_2025 / x.gross_loans_2024
+x["ABSGAP_P"] = (x.ALLOW - x.PCL).abs()
+x = winsor(x, ["ALLOW", "NPL", "SIZE", "ABSGAP", "ROA", "PCL", "ABSGAP_P"])
+show("P1 with return on assets", ols(x, "ABSGAP", ["BIG4", "SIZE", "NPL", "ROA"]), "BIG4")
+show("Provision outcome: slope on ALLOW", ols(x, "PCL", ["ALLOW"]), "ALLOW")
+show("Provision outcome: BIG4", ols(x, "ABSGAP_P", ["BIG4", "SIZE", "NPL"]), "BIG4")
+
 print("\nExploratory checks")
 rho, pv = spearmanr(p.ALLOW, p.NCL); print(f"Spearman rho={rho:.2f} p={pv:.2f}")
 print(f"Pearson r(ALLOW,NCL)={np.corrcoef(p.ALLOW, p.NCL)[0,1]:.3f}  r(ALLOW,NPL)={np.corrcoef(p.ALLOW, p.NPL)[0,1]:.3f}")

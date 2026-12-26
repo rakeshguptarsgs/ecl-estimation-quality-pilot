@@ -25,7 +25,8 @@ Supplementary: 15 banks using gross write-offs. BPI, China Bank, Philtrust and U
 - Only P1 of the four registered ABSGAP tests was estimated; P2, P3 and P4 lacked complete data.
 - The registered frame is 18 universal and commercial banks; 15 are in the data file and 10 had net write-off data.
 - Inclusion rules on audit committee, CFO and FY2024 write-off data were not applied; mergers and restatements were not screened.
-- Robustness checks using return on assets, lender type and FY2025 provisions were not run (data incomplete).
+- Return on assets and FY2025 provision checks were run. The lender type check was not: it is not defined in the registration and licence class was not verified.
+- DBP and Land Bank present restated 2024 comparatives; the effect was not assessed.
 - Tone and uncertainty measures were not analysed.
 - Analyses not registered are exploratory.
 
